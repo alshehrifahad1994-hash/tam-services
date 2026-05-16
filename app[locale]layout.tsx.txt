@@ -1,0 +1,30 @@
+import "../globals.css";
+import { ReactNode } from "react";
+import { ThemeProvider } from "next-themes";
+import { Locale } from "@/lib/i18n/config";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import WhatsAppFloating from "@/components/widgets/WhatsAppFloating";
+import ChatbotWidget from "@/components/widgets/ChatbotWidget";
+
+export default function RootLayout({
+  children,
+  params
+}: {
+  children: ReactNode;
+  params: { locale: Locale };
+}) {
+  return (
+    <html lang={params.locale} suppressHydrationWarning>
+      <body className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <Header locale={params.locale} />
+          <main>{children}</main>
+          <Footer />
+          <WhatsAppFloating locale={params.locale} />
+          <ChatbotWidget />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

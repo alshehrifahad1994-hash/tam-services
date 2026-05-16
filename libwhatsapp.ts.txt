@@ -1,0 +1,16 @@
+const WHATSAPP_NUMBER = process.env.WHATSAPP_NUMBER || "966532577150";
+
+const messages: Record<string, string> = {
+  ar: "مرحباً، أود الاستفسار عن خدمات تم سيرفيسز.",
+  en: "Hello, I would like to inquire about Tam Services.",
+  ur: "السلام علیکم، میں تم سروسز کے بارے میں معلومات چاہتا ہوں۔",
+  hi: "नमस्ते, मैं टम सर्विसेज के बारे में जानकारी चाहता हूँ।",
+  bn: "হ্যালো, আমি ট্যাম সার্ভিসেস সম্পর্কে জানতে চাই।",
+  tl: "Hello, gusto ko sanang magtanong tungkol sa Tam Services.",
+  zh: "您好，我想咨询一下 Tam Services 的服务。"
+};
+
+export function getWhatsAppLink(locale: string) {
+  const msg = messages[locale] ?? messages.en;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+}

@@ -1,0 +1,34 @@
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { locales, defaultLocale } from "./lib/i18n/config";
+
+export function middleware(req: NextRequest) {
+  const url = req.nextUrl;
+  const { pathname } = url;
+
+  const isPublic =
+    pathname.startsWith("/api") ||
+    pathname.startsWith("/_next") ||
+    pathname === "/favicon.ico";
+
+  if (!isPublic && !pathname.startsWith("/admin")) {
+    const hasLocale = locales.some(
+      (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`)
+    );
+    if (!hasLocale) {
+      const acceptLang = req.headers.get("accept-language") || "";
+      const preferred = acceptLang.split(",")[0].split("-")[0];
+      const matched = locales.includes(preferred as any)
+        ? preferred
+        : defaultLocale;
+      url.pathname = `/${matched}${pathname}`;
+      return NextResponse.redirect(url);
+    }
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ["/((?!_next|favicon.ico).*)"]
+};

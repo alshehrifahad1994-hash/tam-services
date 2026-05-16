@@ -1,0 +1,34 @@
+{
+  "siteName": "Tam Services",
+  "hero": {
+    "title": "Fast and reliable Saudi online government services",
+    "subtitle": "Iqama renewal, visas, Absher, Muqeem, and government documents handled online.",
+    "ctaWhatsApp": "Chat on WhatsApp",
+    "ctaViewServices": "View services & prices"
+  },
+  "services": {
+    "title": "Our main services",
+    "items": {
+      "iqama": "Iqama renewal",
+      "exitReentry": "Exit/Re-entry visa",
+      "transfer": "Transfer sponsorship",
+      "insurance": "Medical insurance",
+      "absher": "Absher services",
+      "muqeem": "Muqeem services",
+      "docs": "Government document processing"
+    }
+  },
+  "pricing": { "title": "Service pricing" },
+  "reviews": { "title": "Customer reviews" },
+  "faq": { "title": "Frequently asked questions" },
+  "contact": {
+    "title": "Contact us",
+    "subtitle": "Send your details and we will contact you on WhatsApp.",
+    "name": "Full name",
+    "phone": "WhatsApp number",
+    "message": "How can we help you?",
+    "submit": "Send message",
+    "success": "Thank you! We will contact you soon.",
+    "error": "Something went wrong. Please try again."
+  }
+}
